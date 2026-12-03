@@ -1,104 +1,68 @@
-/**
- * @copyright 2024 codewithsadee
- * @license Apache-2.0
- */
+import PropTypes from "prop-types";
+import Logo from "./common/Logo";
+import Icon from "./common/Icon";
+import Reveal from "./common/Reveal";
+import SocialLinks from "./common/SocialLinks";
+import { navItems, COPYRIGHT_YEAR } from "../data/site";
 
+const FooterHeading = ({ children }) => (
+  <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-900 mb-4">{children}</h3>
+);
 
-/**
- * Components
- */
-import { ButtonPrimary } from "./Button";
+FooterHeading.propTypes = {
+  children: PropTypes.node.isRequired,
+};
 
-
-const sitemap = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Work", href: "#work" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "Contact me", href: "#contact" },
-];
-
-const socials = [
-  { label: "GitHub", href: "https://github.com/harshpathakftd" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/harshpathakftp" },
-  { label: "Gmail", href: "mailto:harshpathakftd@gmail.com" },
-];
-
-
-const Footer = () => {
-  return (
-    <footer className="section section-line">
-      <div className="container">
-
-        <div className="lg:grid lg:grid-cols-2">
-
-          <div className="mb-10">
-            <h2 className="headline-1 mb-8 lg:max-w-[14ch] reveal-up">
-              Let&apos;s build something reliable
-            </h2>
-
-            <ButtonPrimary
-              href="mailto:harshpathakftd@gmail.com"
-              label="Start project"
-              icon="chevron_right"
-              classes="reveal-up"
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 lg:pl-20">
-
-            <div>
-              <p className="mb-2 reveal-up">Sitemap</p>
-
-              <ul>
-                {sitemap.map(({ label, href }, key) => (
-                  <li key={key}>
-                    <a
-                      href={href}
-                      className="block text-sm text-zinc-400 py-1 transition-all duration-200 hover:text-zinc-200 reveal-up"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className="mb-2 reveal-up">Socials</p>
-
-              <ul>
-                {socials.map(({ label, href }, key) => (
-                  <li key={key}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      className="block text-sm text-zinc-400 py-1 transition-all duration-200 hover:text-zinc-200 reveal-up"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-          </div>
-
-        </div>
-
-        <div className="flex items-center justify-between pt-10 mb-8">
-          <a href="/" className="logo reveal-up inline-block transition-transform duration-300 hover:scale-105">
-            <img src="/images/logo.png" width={50} height={40} alt="Portfolio" />
-          </a>
-          <p className="text-zinc-500 text-sm reveal-up">
-            &copy; 2024 <span className="text-zinc-200">harshpathakftd</span>
+const Footer = () => (
+  <footer className="mt-14 lg:mt-20 border-t border-blue-100 bg-gradient-to-b from-white to-blue-50/60">
+    <div className="container pt-12 pb-6">
+      <Reveal classes="grid gap-10 md:grid-cols-[1.4fr,1fr,1fr] md:gap-12">
+        <div>
+          <Logo />
+          <p className="mt-4 text-[15px] leading-relaxed text-slate-700 max-w-[38ch]">
+            DevOps Engineer &amp; Full Stack Developer building scalable infrastructure, CI/CD and
+            cloud automation.
           </p>
         </div>
 
-      </div>
-    </footer>
-  )
-}
+        <nav aria-label="Footer">
+          <FooterHeading>Quick Links</FooterHeading>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-3 max-w-[260px]">
+            {navItems.map(({ label, id }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className="text-[15px] font-medium text-slate-700 hover:text-blue-600 transition-colors"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-export default Footer
+        <div>
+          <FooterHeading>Connect</FooterHeading>
+          <SocialLinks tileClasses="!w-11 !h-11" />
+        </div>
+      </Reveal>
+
+      <div className="mt-10 pt-5 border-t border-blue-100 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-slate-600">
+          &copy; {COPYRIGHT_YEAR} <span className="font-bold text-slate-900">Harsh Pathak</span>. All rights
+          reserved.
+        </p>
+
+        <a
+          href="#home"
+          aria-label="Back to top"
+          className="round-btn !w-10 !h-10 self-start sm:self-auto"
+        >
+          <Icon name="arrow_upward" classes="text-xl" />
+        </a>
+      </div>
+    </div>
+  </footer>
+);
+
+export default Footer;

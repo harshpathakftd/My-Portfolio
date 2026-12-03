@@ -8,17 +8,22 @@
  * BASE
 \* ---------------------------------- */
 
+:root {
+  --shadow-card: 0 8px 30px rgba(37, 99, 235, 0.07);
+  --shadow-card-hover: 0 14px 40px rgba(37, 99, 235, 0.14);
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  @apply bg-zinc-900 text-zinc-50 antialiased;
-}
-
-/* Section divider line */
-.section-line {
-  @apply border-t border-zinc-800/80;
+  @apply bg-slate-50 text-slate-900 antialiased;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 85% 0%, rgba(191, 219, 254, 0.55), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 0% 30%, rgba(219, 234, 254, 0.5), transparent 60%);
+  background-attachment: fixed;
 }
 
 
@@ -27,24 +32,20 @@ body {
  * TYPOGRAPHY
 \* ---------------------------------- */
 
-.headline-1,
-.headline-2 {
-  @apply max-w-max;
-  background: -webkit-linear-gradient(0deg, #fafafa, #a1a1aa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .headline-1 {
-  @apply text-5xl leading-tight font-semibold lg:text-[55px] lg:leading-[1.15]
+  @apply text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-slate-900 lg:text-[52px];
 }
 
 .headline-2 {
-  @apply text-3xl lg:text-4xl lg:leading-tight font-semibold
+  @apply text-2xl lg:text-[28px] font-bold tracking-tight text-slate-900;
 }
 
 .title-1 {
-  @apply text-[22px] font-normal
+  @apply text-base font-bold text-slate-900;
+}
+
+.text-gradient-blue {
+  @apply text-blue-600;
 }
 
 
@@ -54,16 +55,16 @@ body {
 \* ---------------------------------- */
 
 .material-symbols-rounded {
-  @apply w-[1em] h-[1em] overflow-hidden;
+  @apply w-[1em] h-[1em] overflow-hidden leading-none text-center;
   font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
 .container {
-  @apply px-4 mx-auto lg:px-8 xl:max-w-6xl;
+  @apply px-4 mx-auto lg:px-8 xl:max-w-[1180px];
 }
 
 .img-box {
-  @apply bg-zinc-700 overflow-hidden;
+  @apply bg-slate-100 overflow-hidden;
 }
 
 .img-cover {
@@ -71,12 +72,36 @@ body {
 }
 
 .section {
-  @apply pt-20 lg:pt-32
+  @apply pt-14 lg:pt-20
 }
 
 .reveal-up {
   @apply translate-y-20 opacity-0;
   will-change: transform, opacity;
+}
+
+/* Fade + slide in when scrolled into view (see common/Reveal.jsx) */
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-fade.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-float {
+    animation: none;
+  }
 }
 
 /* Hero image subtle float */
@@ -85,7 +110,7 @@ body {
   50% { transform: translateY(-8px); }
 }
 
-.hero-image-float {
+.hero-float {
   animation: hero-float 6s ease-in-out infinite;
 }
 
@@ -95,92 +120,111 @@ body {
  * COMPONENTS
 \* ---------------------------------- */
 
-/* Menu btn */
+/* Surface card */
+.card {
+  @apply bg-white rounded-2xl ring-1 ring-slate-200/70 shadow-[var(--shadow-card)];
+}
 
+.card-hover {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] hover:ring-blue-200;
+}
+
+
+/* Menu btn (mobile) */
 .menu-btn {
-  @apply w-10 h-10 grid place-items-center bg-zinc-50/10 rounded-xl ring-inset ring-1 ring-zinc-50/[0.02] backdrop-blur-2xl hover:bg-zinc-50/15 transition-[transform,background-color] active:scale-95
+  @apply w-10 h-10 grid place-items-center bg-white rounded-xl ring-1 ring-slate-200 text-slate-700 hover:bg-slate-50 transition-[transform,background-color] active:scale-95
 }
 
 
 /* Navbar */
-
 .navbar {
-  @apply absolute top-full mt-2 right-0 min-w-40 p-2 bg-zinc-50/10 rounded-2xl ring-inset ring-1 ring-zinc-50/5 scale-90 isolate blur-sm opacity-0 invisible transition-[opacity,transform,filter] md:static md:flex md:items-center md:mt-0 md:opacity-100 md:blur-0 md:visible md:scale-100 backdrop-blur-2xl
+  @apply absolute top-full mt-2 right-0 min-w-44 p-2 bg-white rounded-2xl ring-1 ring-slate-200 shadow-[var(--shadow-card-hover)] scale-90 isolate opacity-0 invisible transition-[opacity,transform] md:static md:flex md:items-center md:gap-2 md:mt-0 md:p-0 md:bg-transparent md:ring-0 md:shadow-none md:opacity-100 md:visible md:scale-100
 }
 
 .navbar.active {
-  @apply opacity-100 scale-100 blur-0 visible
+  @apply opacity-100 scale-100 visible
 }
 
 .nav-link {
-  @apply grid items-center h-9 px-4 text-sm font-medium tracking-wide text-zinc-50/50 hover:text-zinc-50 transition-colors duration-200
+  @apply relative grid items-center h-9 px-4 text-[15px] font-medium text-slate-950 hover:text-blue-600 transition-colors duration-200 md:mx-3 md:px-0 md:after:content-[''] md:after:absolute md:after:left-0 md:after:right-0 md:after:-bottom-2 md:after:h-[3px] md:after:rounded-full md:after:bg-blue-600 md:after:scale-x-0 md:after:transition-transform
 }
 
 .nav-link.active {
-  @apply text-zinc-900 duration-500
-}
-
-.navbar .active-box {
-  @apply absolute bg-zinc-50 rounded-lg -z-10 transition-[top,left] duration-500
+  @apply text-blue-600 md:after:scale-x-100
 }
 
 
-/* Button */
-
+/* Buttons */
 .btn {
-  @apply max-w-max h-9 flex items-center gap-2 px-4 rounded-xl font-medium text-sm ring-1 ring-zinc-50/5 ring-inset transition-[background-color]
-}
-
-.btn-secondary {
-  @apply bg-zinc-50 text-zinc-900 active:bg-zinc-50/80
+  @apply max-w-max h-11 flex items-center justify-center gap-2 px-5 rounded-xl font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0
 }
 
 .btn .material-symbols-rounded {
   @apply text-[18px]
 }
 
-.btn:has( .material-symbols-rounded) {
-  @apply pr-3
-}
-
 .btn-primary {
-  @apply h-11 bg-sky-400 text-zinc-950 hover:bg-sky-300 active:bg-sky-400 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98];
+  @apply bg-blue-600 text-white shadow-lg shadow-blue-600/25 hover:bg-blue-700
 }
 
 .btn-outline {
-  @apply h-11 bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-800 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98];
+  @apply bg-white text-blue-700 ring-1 ring-inset ring-blue-600 hover:bg-blue-50
+}
+
+.btn-pill {
+  @apply rounded-full h-11 px-6
+}
+
+.btn-light {
+  @apply bg-white text-blue-700 shadow-lg shadow-blue-950/20 hover:bg-blue-50
+}
+
+.btn-ghost-light {
+  @apply bg-transparent text-white ring-1 ring-inset ring-white/70 hover:bg-white/10
+}
+
+
+/* Chips / tags */
+/* Small white badge ("Available for Work") */
+.chip {
+  @apply inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-slate-900 text-[13px] font-bold shadow-[0_4px_16px_rgba(37,99,235,0.08)]
+}
+
+/* Tech chip (logo + label) */
+.chip-tech {
+  @apply overflow-hidden inline-flex items-center justify-center gap-2 min-h-[42px] px-3.5 py-1.5 rounded-2xl bg-white text-slate-900 text-sm font-bold shadow-[0_6px_20px_rgba(37,99,235,0.1)]
+}
+
+.tag {
+  @apply inline-flex items-center justify-center h-7 px-2.5 xl:px-3 rounded-full bg-[#e8effc] text-slate-800 text-xs font-semibold whitespace-nowrap
+}
+
+@keyframes skill-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Fade-up on mount; "backwards" fill so hover transforms still work afterwards */
+.skill-item {
+  animation: skill-in 0.4s ease-out backwards;
+}
+
+.round-btn {
+  @apply w-10 h-10 grid place-items-center rounded-full bg-white text-blue-600 shadow-[0_6px_20px_rgba(37,99,235,0.14)] hover:bg-blue-600 hover:text-white transition-colors duration-200 disabled:opacity-40 disabled:pointer-events-none
 }
 
 
 /* Text field */
-
 .label {
-  @apply block text-zinc-200 text-sm font-normal mb-2
+  @apply block text-slate-900 text-sm font-semibold mb-2
 }
 
 .text-field {
-  @apply block outline-none w-full px-3 py-3 text-sm bg-zinc-800 rounded-xl ring-1 ring-inset ring-transparent transition-all duration-300 hover:ring-zinc-50/5 focus:ring-sky-400 focus:ring-2 focus:ring-offset-2 focus:ring-offset-zinc-900
+  @apply block outline-none w-full px-4 py-3 text-sm bg-[#f6f9ff] text-slate-900 rounded-xl ring-1 ring-inset ring-blue-100 transition-all duration-300 hover:ring-blue-200 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:shadow-[0_0_0_4px_rgba(37,99,235,0.1)]
 }
 
 .text-field::placeholder {
-  @apply text-zinc-400
-}
-
-/* Skill card hover */
-.skill-card {
-  @apply transition-all duration-300 hover:scale-[1.02] hover:ring-sky-400/30 hover:shadow-lg hover:shadow-sky-950/20;
-}
-
-/* Project card hover */
-.project-card {
-  @apply transition-all duration-300 hover:scale-[1.02] hover:ring-sky-400/20 hover:shadow-xl hover:shadow-sky-950/10;
-}
-
-.project-card .card-arrow {
-  @apply transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5;
-}
-
-/* Review card */
-.review-card {
-  @apply transition-all duration-300 hover:ring-1 hover:ring-sky-400/20 hover:shadow-lg hover:shadow-sky-950/10;
+  @apply text-slate-400
 }

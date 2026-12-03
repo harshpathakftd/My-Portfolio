@@ -1,61 +1,46 @@
-/**
- * @copyright 2024 codewithsadee
- * @license Apache-2.0
- */
-
-
-const aboutItems = [
-  {
-    label: 'Project done',
-    number: 10
-  },
-  {
-    label: 'Years of experience',
-    number: 3
-  }
-];
-
+import { useCallback, useState } from "react";
+import Button from "./common/Button";
+import SectionHeading from "./common/SectionHeading";
+import ExpertiseList from "./common/ExpertiseList";
+import AboutModal from "./AboutModal";
+import { TargetIcon } from "./common/Icon";
+import { coreExpertise } from "../data/site";
 
 const About = () => {
+  const [modalOpen, setModalOpen] = useState(false);
+  const closeModal = useCallback(() => setModalOpen(false), []);
+
   return (
-    <section
-      id="about"
-      className="section section-line"
-    >
-      <div className="container">
-
-        <div className="bg-zinc-800/50 p-7 rounded-2xl md:p-12 reveal-up ring-1 ring-zinc-700/50 transition-shadow duration-300 hover:ring-zinc-600/50 hover:shadow-xl hover:shadow-black/20">
-          <p className="text-zinc-300 mb-4 md:mb-8 md:text-xl md:max-w-[60ch]">
-            I&apos;m Harsh Pathak — a <strong className="text-zinc-200">DevOps Engineer</strong> with a solid <strong className="text-zinc-200">Full Stack</strong> background. My focus is on cloud infrastructure, CI/CD pipelines, Kubernetes, and automation so teams can ship faster and more reliably. I also build and maintain web applications when the project needs end-to-end ownership. I&apos;m moving deeper into DevOps (infrastructure as code, monitoring, scalability) while keeping my Full Stack skills sharp for full-cycle delivery.
+    <section id="about" className="section">
+      <div className="container grid gap-8 lg:grid-cols-[1fr,1.15fr] lg:gap-16 items-center">
+        <div className="reveal-up">
+          <SectionHeading title="About Me" classes="!mb-4" />
+          <p className="text-slate-800 text-[15px] leading-[1.5] max-w-[42ch]">
+            I&apos;m Harsh Pathak — a DevOps Engineer with a strong Full Stack background. I
+            specialize in cloud infrastructure, CI/CD automation, containerization and scalable
+            application deployment.
           </p>
-
-          <div className="flex flex-wrap items-center gap-4 md:gap-7">
-            {
-              aboutItems.map(({ label, number }, key) => (
-                <div key={key}>
-                  <div className="flex items-center md:mb-2">
-                    <span className="text-2xl font-semibold md:text-4xl">{number}</span>
-                    <span className="text-sky-400 font-semibold md:text-3xl">+</span>
-                  </div>
-
-                  <p className="text-sm text-zinc-400">{label}</p>
-                </div>
-              ))
-            }
-
-            <img
-              src="/images/logo.png"
-              alt="Logo"
-              width={100}
-              height={50}
-              className="ml-auto md:w-[40px] md:h-[40px]"
-            />
-          </div>
+          <Button
+            label="Know More"
+            icon="arrow_forward"
+            variant="outline"
+            onClick={() => setModalOpen(true)}
+            classes="btn-pill !h-10 !px-7 mt-5"
+          />
         </div>
 
+        <div className="card reveal-up px-6 py-6 lg:px-8">
+          <h3 className="flex items-center gap-3 text-xl font-bold text-slate-900 mb-4">
+            <TargetIcon classes="w-8 h-8 text-blue-600" />
+            Core Expertise
+          </h3>
+          <ExpertiseList items={coreExpertise} />
+        </div>
       </div>
-    </section>
-  )
-}
 
-export default About
+      <AboutModal open={modalOpen} onClose={closeModal} />
+    </section>
+  );
+};
+
+export default About;

@@ -24,10 +24,12 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  */
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import Stats from "./components/Stats";
 import About from "./components/About";
 import Skill from "./components/Skill";
 import Work from "./components/Work";
 import Review from "./components/Review";
+import CallToAction from "./components/CallToAction";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -58,10 +60,12 @@ const App = () => {
       <Header />
       <main>
         <Hero />
+        <Stats />
         <About />
         <Skill />
         <Work />
         <Review />
+        <CallToAction />
         <Contact />
       </main>
       <Footer />
