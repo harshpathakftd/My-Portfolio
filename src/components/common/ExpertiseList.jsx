@@ -2,13 +2,18 @@ import PropTypes from "prop-types";
 import Icon from "./Icon";
 
 /**
- * Bulleted list with blue check icons. Used by About section & About modal.
+ * Checklist with blue check icons. Used by About section, About modal & Project modal.
+ * `twoColumns` lays the items out in two columns on larger screens.
  */
-const ExpertiseList = ({ items, classes = "" }) => (
-  <ul className={"space-y-2 " + classes}>
+const ExpertiseList = ({ items, twoColumns = false, classes = "" }) => (
+  <ul
+    className={
+      (twoColumns ? "grid gap-x-8 gap-y-3 sm:grid-cols-2 " : "space-y-2 ") + classes
+    }
+  >
     {items.map((item) => (
-      <li key={item} className="flex items-center gap-3 text-[15px] text-slate-800">
-        <Icon name="check_circle" filled classes="text-[20px] text-blue-600 shrink-0" />
+      <li key={item} className="flex items-start gap-3 text-[15px] leading-snug text-slate-800">
+        <Icon name="check_circle" filled classes="text-[20px] text-blue-600 shrink-0 mt-px" />
         {item}
       </li>
     ))}
@@ -17,6 +22,7 @@ const ExpertiseList = ({ items, classes = "" }) => (
 
 ExpertiseList.propTypes = {
   items: PropTypes.arrayOf(PropTypes.string).isRequired,
+  twoColumns: PropTypes.bool,
   classes: PropTypes.string,
 };
 

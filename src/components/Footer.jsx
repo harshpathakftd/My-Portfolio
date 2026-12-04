@@ -20,8 +20,8 @@ const Footer = () => (
         <div>
           <Logo />
           <p className="mt-4 text-[15px] leading-relaxed text-slate-700 max-w-[38ch]">
-            DevOps Engineer &amp; Full Stack Developer building scalable infrastructure, CI/CD and
-            cloud automation.
+            DevOps Engineer building scalable infrastructure, CI/CD pipelines and cloud
+            automation.
           </p>
         </div>
 

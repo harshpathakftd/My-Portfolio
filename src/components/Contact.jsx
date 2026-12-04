@@ -20,7 +20,7 @@ const Contact = () => {
             <SectionHeading title="Get In Touch" classes="reveal-up" />
 
             <p className="text-slate-700 text-[15px] leading-relaxed max-w-[42ch] reveal-up">
-              Whether it&apos;s infrastructure, CI/CD, cloud, or full-stack development — let&apos;s discuss your next project.
+              Whether it&apos;s infrastructure, CI/CD, cloud or DevOps automation — let&apos;s discuss your next project.
             </p>
 
             <a

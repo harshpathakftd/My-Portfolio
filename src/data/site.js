@@ -35,16 +35,16 @@ export const coreExpertise = [
   "CI/CD & Automation (Jenkins, GitHub Actions)",
   "Container Orchestration (Docker, Kubernetes)",
   "Infrastructure as Code (Terraform)",
-  "Full Stack Development (Java, Spring Boot, React)",
+  "Monitoring & Reliability (Prometheus, Grafana, Linux)",
 ];
 
 /**
  * Longer bio shown in the "Know More" modal (edit text freely)
  */
 export const aboutDetails = [
-  "I'm a DevOps Engineer with a strong full stack background, focused on building reliable, automated and scalable systems.",
+  "I'm a DevOps Engineer focused on building reliable, automated and scalable systems.",
   "My day-to-day work covers cloud infrastructure on AWS, CI/CD pipelines with Jenkins, containerising services with Docker and running them on Kubernetes, and managing infrastructure as code with Terraform.",
-  "I also build full-stack applications with React, Java and Spring Boot, so I understand the systems I deploy from the code up.",
+  "I care about predictable releases: automated testing, health checks, monitoring and clear rollback plans, so every deployment is low-risk.",
 ];
 
 export const socialLinks = [

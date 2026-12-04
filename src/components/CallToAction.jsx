@@ -16,7 +16,7 @@ const CallToAction = () => (
             Let&apos;s Work Together
           </h2>
           <p className="mt-2 text-[15px] lg:text-base leading-snug max-w-[34ch]">
-            Have a DevOps, Cloud or Full Stack project? Let&apos;s discuss how I can help.
+            Have a DevOps or Cloud project? Let&apos;s discuss how I can help.
           </p>
         </div>
 

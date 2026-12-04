@@ -16,9 +16,8 @@ const About = () => {
         <div className="reveal-up">
           <SectionHeading title="About Me" classes="!mb-4" />
           <p className="text-slate-800 text-[15px] leading-[1.5] max-w-[42ch]">
-            I&apos;m Harsh Pathak — a DevOps Engineer with a strong Full Stack background. I
-            specialize in cloud infrastructure, CI/CD automation, containerization and scalable
-            application deployment.
+            I&apos;m Harsh Pathak — a DevOps Engineer. I specialize in cloud infrastructure, CI/CD
+            automation, containerization and scalable application deployment.
           </p>
           <Button
             label="Know More"

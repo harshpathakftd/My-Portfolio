@@ -26,7 +26,7 @@ export const reviews = [
   },
   {
     content:
-      "Exceptional full-stack development! Delivered a seamless, responsive app with clean code and great UX.",
+      "Exceptional DevOps work! Delivered a seamless, automated pipeline with clean infrastructure and great reliability.",
     name: "Sophia Ramirez",
     imgSrc: "/images/people-1.jpg",
     company: "PixelForge",

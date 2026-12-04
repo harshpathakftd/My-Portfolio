@@ -33,13 +33,13 @@ const Hero = () => {
           </div>
 
           <h1 className="hero-anim headline-1 !font-extrabold lg:!text-[42px] xl:!text-[52px]">
-            DevOps Engineer &amp;
-            <span className="block text-blue-600">Full Stack Developer</span>
+            DevOps Engineer
+            <span className="block text-blue-600">Cloud &amp; Automation</span>
           </h1>
 
           <p className="hero-anim text-slate-700 text-base lg:text-[17px] max-w-[40ch] mt-4 mb-6 leading-relaxed">
-            Building scalable infrastructure, CI/CD &amp; cloud automation — plus full-stack
-            solutions when the project needs it.
+            Building scalable infrastructure, CI/CD pipelines and cloud automation on AWS,
+            Kubernetes and Terraform.
           </p>
 
           <ul className="hero-anim flex flex-wrap items-center gap-2.5 mb-8">
