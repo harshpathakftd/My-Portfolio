@@ -6,7 +6,7 @@ export const CONTACT_EMAIL = "harshpathakftd@gmail.com";
 export const GITHUB_URL = "https://github.com/harshpathakftd";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/harshpathakftp";
 export const COPYRIGHT_YEAR = 2024;
-export const CV_URL = "/images/Harsh_Pathak_devops_ATS__New.pdf";
+export const CV_URL = "/images/Harsh_DevOps.pdf";
 
 export const navItems = [
   { label: "Home", id: "home" },

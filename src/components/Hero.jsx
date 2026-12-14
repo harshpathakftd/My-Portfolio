@@ -64,7 +64,7 @@ const Hero = () => {
               label="Download CV"
               leadingIcon="download"
               icon="arrow_forward"
-              download="Harsh_Pathak_Resume.pdf"
+              download="Harsh_DevOps.pdf"
               classes="!px-6 !shadow-[0_6px_16px_rgba(37,99,235,0.22)]"
             />
             <Button
